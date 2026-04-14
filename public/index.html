@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Movie Club Dispatch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="name-gate">
+    <div class="container">
+      <header class="masthead">
+        <h1>The Movie Club Dispatch</h1>
+        <p class="masthead-subtitle">All the films that's fit to screen</p>
+        <hr class="masthead-rule">
+      </header>
+      <div class="gate-inner">
+        <p class="gate-prompt">Identify yourself to enter the screening room.</p>
+        <div class="gate-form">
+          <input type="text" id="name-input" placeholder="Your name" autofocus>
+          <button id="name-submit">Enter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="container">
+      <header class="masthead">
+        <div class="masthead-top">
+          <span id="masthead-date"></span>
+          <span id="masthead-stats"></span>
+          <span id="current-user"></span>
+        </div>
+        <h1>The Movie Club Dispatch</h1>
+        <p class="masthead-subtitle">All the films that's fit to screen</p>
+        <hr class="masthead-rule">
+        <nav>
+          <button class="nav-tab active" data-tab="events">Upcoming Events</button>
+          <span class="nav-dot">·</span>
+          <button class="nav-tab" data-tab="movies">Now Screening</button>
+          <span class="nav-dot">·</span>
+          <button class="nav-link" id="change-name">Change Name</button>
+        </nav>
+      </header>
+
+      <!-- EVENTS TAB -->
+      <section id="events-tab" class="tab-content active">
+        <div class="section-header-row">
+          <h2 class="section-header">Upcoming Events</h2>
+          <button id="new-event-btn" class="action-btn">+ Post Event</button>
+        </div>
+
+        <div id="new-event-form" class="form-card hidden">
+          <h3 class="form-title">Post a New Event</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Event Title</label>
+              <input type="text" id="event-title" placeholder="e.g. Friday Movie Night">
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="event-date">
+            </div>
+            <div class="form-group">
+              <label>Time</label>
+              <input type="time" id="event-time" value="19:00">
+            </div>
+            <div class="form-group full">
+              <label>Location</label>
+              <input type="text" id="event-location" placeholder="Optional">
+            </div>
+            <div class="form-group full">
+              <label>Notes</label>
+              <textarea id="event-description" placeholder="Optional" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="event-cancel" class="btn-cancel">Cancel</button>
+            <button id="event-save" class="btn-submit">Publish</button>
+          </div>
+        </div>
+
+        <div id="events-list"></div>
+        <p id="no-events" class="empty-state hidden">No events on the calendar. Be the first to post one.</p>
+      </section>
+
+      <!-- MOVIES TAB -->
+      <section id="movies-tab" class="tab-content">
+        <div class="section-header-row">
+          <h2 class="section-header">Now Screening</h2>
+          <button id="new-movie-btn" class="action-btn">+ Suggest Film</button>
+        </div>
+
+        <div id="new-movie-form" class="form-card hidden">
+          <h3 class="form-title">Suggest a Film</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="movie-title" placeholder="Film title">
+            </div>
+            <div class="form-group year">
+              <label>Year</label>
+              <input type="text" id="movie-year" placeholder="e.g. 1982">
+            </div>
+            <div class="form-group full">
+              <label>Why should we watch this?</label>
+              <textarea id="movie-note" placeholder="Optional" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="movie-cancel" class="btn-cancel">Cancel</button>
+            <button id="movie-save" class="btn-submit">Submit</button>
+          </div>
+        </div>
+
+        <div id="movies-list"></div>
+        <p id="no-movies" class="empty-state hidden">No films suggested yet. Submit one for consideration.</p>
+      </section>
+
+      <div class="footer">
+        <p>The Movie Club Dispatch is compiled from the suggestions of its members.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
